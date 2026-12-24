@@ -86,7 +86,7 @@ void BattleActorCard(Instance &i,const EdenDsmodHostApi &h,const BattlePageArt &
         if (type==personal.type1 && tx!=bx) break;
         DockBlit(im,art.pokemon.Type(type),tx,102,50,50);tx+=58;
     }
-    if (enemy) PokemonText(im,i.font,研究 Lv. "+
+    if (enemy) PokemonText(im,i.font,"研究 Lv. "+
         (actor->research_level?std::to_string(*actor->research_level):"—"),23,tx+10,120,x+516-tx-10,DockInk);
     BattleCondition(i,h,im,actor->condition,x+38,106);
 }
@@ -168,7 +168,7 @@ bool RenderBattlePage(Instance &i,const EdenDsmodHostApi &h,
         constexpr const char *categories[]={"icon_waza_class_02^s","icon_waza_class_00^s","icon_waza_class_01^s"};
         if (m.category<3) DockBlit(im,PokemonMask(art.pokemon.Move(categories[m.category]),DockCream),1032,588,36,36);
         const auto value=[](unsigned v){return v?std::to_string(v):"—";};
-        const auto metrics=威力 "+value(m.power)+"   Acc "+value(m.accuracy);
+        const auto metrics="威力 "+value(m.power)+"   命中 "+value(m.accuracy);
         const auto pp="PP "+std::to_string(move.pp)+"/"+std::to_string(move.max_pp);
         const bool wrap=DockTextWidth(i.font,metrics+"   "+pp)>424;
         PokemonText(im,i.font,wrap?metrics:metrics+"   "+pp,23,36,658,424,DockInk);

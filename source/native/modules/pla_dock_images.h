@@ -548,7 +548,7 @@ bool LoadDockImage(Instance &i, const EdenDsmodHostApi &h, const char *key, acnh
     }
     std::string text = hero_item
                            ? pla::Message(CachedRomfs(i, h, "bin/message/Simp_Chinese/common/itemname.dat"), id)
-                           : hero_slot ? 宝可梦 " + std::to_string(id)
+                           : hero_slot ? "宝可梦 " + std::to_string(id)
                                        : DockPokemonName(i.font, h, id, nick, key + offset);
     if (text.empty())
         text = "暂不可用";
