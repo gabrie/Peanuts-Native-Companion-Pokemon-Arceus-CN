@@ -1,0 +1,19 @@
+# Build outputs / intermediates: source only in this repo
+*.so
+*.o
+*.a
+build/
+build-*/
+dist/
+out/
+.cxx/
+__pycache__/
+*.pyc
+.venv/
+venv/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+build.ninja
+.ninja_log
+.ninja_deps
